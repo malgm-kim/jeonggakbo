@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jeonggakbo.vercel.app"),
   title: "정가크보 | 정가 그 이상은 받지 않는 티켓·포토카드 마켓",
   description: "야구 티켓과 포토카드를 정가로만 안전하게 거래하는 팬 마켓",
   openGraph: {
