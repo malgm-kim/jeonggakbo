@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { supabase } from '../../lib/supabase';
-import Header from '../../components/Header';
-import Toast from '../../components/Toast';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "../../lib/supabase";
+import Header from "../../components/Header";
+import Toast from "../../components/Toast";
 
 type Seller = {
   id: number;
@@ -33,18 +33,18 @@ export default function Admin() {
       const { data: userData } = await supabase.auth.getUser();
 
       if (!userData.user) {
-        router.push('/login');
+        router.push("/login");
         return;
       }
 
       const { data: adminRow } = await supabase
-        .from('admins')
-        .select('id')
-        .eq('auth_id', userData.user.id)
+        .from("admins")
+        .select("id")
+        .eq("auth_id", userData.user.id)
         .maybeSingle();
 
       if (!adminRow) {
-        router.push('/');
+        router.push("/");
         return;
       }
 
@@ -58,16 +58,16 @@ export default function Admin() {
 
   const loadSellers = async () => {
     const { data } = await supabase
-      .from('seller')
-      .select('*')
-      .order('created_at', { ascending: false });
+      .from("seller")
+      .select("*")
+      .order("created_at", { ascending: false });
     setSellers(data || []);
   };
 
   const handleDecision = async (id: number, newStatus: string) => {
-    await supabase.from('seller').update({ status: newStatus }).eq('id', id);
+    await supabase.from("seller").update({ status: newStatus }).eq("id", id);
     await loadSellers();
-    showToast(newStatus === 'approved' ? '승인했어요' : '반려했어요');
+    showToast(newStatus === "approved" ? "승인했어요" : "반려했어요");
   };
 
   if (checking) {
@@ -80,8 +80,8 @@ export default function Admin() {
 
   if (!isAdmin) return null;
 
-  const pending = sellers.filter((s) => s.status === 'pending');
-  const others = sellers.filter((s) => s.status !== 'pending');
+  const pending = sellers.filter((s) => s.status === "pending");
+  const others = sellers.filter((s) => s.status !== "pending");
 
   return (
     <main className="min-h-screen bg-navy-deep text-chalk p-6">
@@ -99,26 +99,21 @@ export default function Admin() {
 
         <div className="space-y-3 mb-8">
           {pending.map((s) => (
-            <div
-              key={s.id}
-              className="bg-navy border border-floodlight/30 rounded-lg p-4"
-            >
+            <div key={s.id} className="bg-navy border border-floodlight/30 rounded-lg p-4">
               <div className="font-bold text-sm">{s.username}</div>
-              <div className="text-xs text-gray-400 mt-1">
-                휴대폰: {s.phone}
-              </div>
+              <div className="text-xs text-gray-400 mt-1">휴대폰: {s.phone}</div>
               <div className="text-xs text-gray-400">스레드: {s.thread_id}</div>
               <div className="text-xs text-gray-400">응원팀: {s.team}</div>
 
               <div className="flex gap-2 mt-3">
                 <button
-                  onClick={() => handleDecision(s.id, 'approved')}
+                  onClick={() => handleDecision(s.id, "approved")}
                   className="flex-1 bg-grass text-chalk text-sm font-bold rounded-lg py-2"
                 >
                   승인
                 </button>
                 <button
-                  onClick={() => handleDecision(s.id, 'rejected')}
+                  onClick={() => handleDecision(s.id, "rejected")}
                   className="flex-1 border border-stub-red text-stub-red text-sm font-bold rounded-lg py-2"
                 >
                   반려
@@ -128,27 +123,22 @@ export default function Admin() {
           ))}
         </div>
 
-        <h2 className="font-bold text-sm mb-3 text-gray-400">
-          처리완료 ({others.length})
-        </h2>
+        <h2 className="font-bold text-sm mb-3 text-gray-400">처리완료 ({others.length})</h2>
         <div className="space-y-2">
           {others.map((s) => (
-            <div
-              key={s.id}
-              className="bg-navy border border-white/10 rounded-lg p-3 text-sm flex justify-between items-center"
-            >
+            <div key={s.id} className="bg-navy border border-white/10 rounded-lg p-3 text-sm flex justify-between items-center">
               <div>
                 <div className="font-bold">{s.username}</div>
                 <div className="text-xs text-gray-400">{s.team}</div>
               </div>
               <span
                 className={`text-xs px-2 py-1 rounded-full font-mono ${
-                  s.status === 'approved'
-                    ? 'bg-grass/20 text-green-400'
-                    : 'bg-stub-red/20 text-red-400'
+                  s.status === "approved"
+                    ? "bg-grass/20 text-green-400"
+                    : "bg-stub-red/20 text-red-400"
                 }`}
               >
-                {s.status === 'approved' ? '승인됨' : '반려됨'}
+                {s.status === "approved" ? "승인됨" : "반려됨"}
               </span>
             </div>
           ))}
